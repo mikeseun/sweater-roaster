@@ -54,7 +54,8 @@ def roast(name):
     for model in models():
         try:
             out = call(f"{AI}/models/{model}:generateContent", {"contents": [{"parts": [{"text": prompt}]}]})
-            return "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+            text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
+            return text.replace("**", "").replace("`", "")  # the page shows plain text
         except urllib.error.HTTPError as e:
             error = e
     raise error
