@@ -1,10 +1,22 @@
 # Ugly Sweater README Roaster
 
-A tacky Christmas agent that reads a public GitHub repo, roasts its README and suggests three fixes.
-Built for Fly.io Hack-mas 2026.
+A gloriously tacky Christmas elf that reads a public GitHub repo, roasts its README, suggests three fixes and rates it out of 10. Built for Fly.io Hack-mas 2026.
+
+**Turn your sound on.**
+
+## What you get
+
+- A festive roast and three fixes based on the README and file list
+- A swinging knitted sweater with your score on it
+- A squeaky elf that reads the roast aloud, plus Jingle Bells
+- Blinking lights, falling snow, a sleigh, raining presents and a sparkly mouse trail
+
+## How it works
 
 - Runs on a Fly.io Sprite
-- Uses the GitHub and Google Gemini Sprites connectors, so no keys are stored on the Sprite
+- Reads the repo through the GitHub Sprites connector
+- Writes the roast through the Google Gemini Sprites connector
+- No API keys are stored on the Sprite
 - Refuses private repos
 
 ## Run it (inside a Sprite with both connectors)
