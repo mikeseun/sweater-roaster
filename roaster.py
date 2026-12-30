@@ -82,7 +82,7 @@ pre:empty{display:none}.s{font-size:56px;animation:hop .5s infinite alternate}@k
 <div class=lights></div><main><div class=s>&#127877;</div><div class=knit></div>
 <h1>Ugly Sweater README Roaster</h1><div class=knit></div>
 <form><input id=r placeholder="owner/repo" required><button id=go>&#128293; Roast me &#128293;</button></form>
-<button id=j>&#128276; Jingle my bells</button><pre id=o></pre><div style=font-size:40px>&#129526; &#129462; &#127873; &#129462; &#129526;</div></main><script>
+<button id=j>&#128276; Jingle my bells</button><pre id=o></pre><div style=font-size:40px>&#129526; &#129510; &#127873; &#129510; &#129526;</div></main><script>
 const $=q=>document.querySelector(q),o=$('#o');
 $('.lights').innerHTML='<i>&#128308;</i><i>&#128993;</i><i>&#128994;</i><i>&#128309;</i>'.repeat(14);
 function drop(c){const e=document.createElement('div');e.className='f';e.textContent=c;
