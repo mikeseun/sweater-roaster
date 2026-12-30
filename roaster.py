@@ -96,7 +96,27 @@ $('#j').onclick=jingle;
 $('form').onsubmit=async e=>{e.preventDefault();jingle();o.textContent='\uD83E\uDDF6 The elf is knitting insults...';
 try{const x=await fetch('/roast',{method:'POST',body:$('#r').value});o.textContent=await x.text();
 if(x.ok)for(let i=0;i<60;i++)drop(['\uD83C\uDF81','\uD83C\uDF6C','\uD83C\uDF6A','\u2B50'][i%4])}
-catch{o.textContent='The sleigh crashed. Try again.'}}</script>"""
+catch{o.textContent='The sleigh crashed. Try again.'}}</script>
+<style>
+#w{display:none;width:100%;max-width:340px;animation:swing 1s ease-in-out infinite alternate;transform-origin:top}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.t{position:fixed;pointer-events:none;z-index:10;font-size:24px;animation:pop .8s forwards}@keyframes pop{to{opacity:0;transform:translateY(30px) rotate(180deg)}}
+#d{position:fixed;bottom:8px;left:-90px;font-size:56px;z-index:8;animation:run 9s linear infinite}@keyframes run{to{left:110vw}}
+</style><div id=d>&#127877;&#128759;&#129420;</div><script>
+o.insertAdjacentHTML('beforebegin',`<svg id=w viewBox="0 0 300 260">
+<path d="M90 20 L20 70 L0 190 L45 200 L70 110 L70 250 L230 250 L230 110 L255 200 L300 190 L280 70 L210 20 Q150 65 90 20Z" fill="#0a7d33" stroke="gold" stroke-width="7" stroke-dasharray="12 6"/>
+<path d="M72 120 l13 -18 13 18 13 -18 13 18 13 -18 13 18 13 -18 13 18 13 -18 13 18 13 -18 13 18M72 215 h156" fill="none" stroke="#fff" stroke-width="7"/>
+<g font-size="28" text-anchor="middle"><text x="150" y="95">&#127876;&#129420;&#127876;</text><text x="150" y="240">&#127852;&#11088;&#127852;&#11088;</text><text x="35" y="160">&#128276;</text><text x="265" y="160">&#128276;</text></g>
+<text id=n x="150" y="180" text-anchor="middle" font-size="48" font-weight="bold" fill="gold" stroke="#c1121f" stroke-width="2"></text>
+<text id=m x="150" y="204" text-anchor="middle" font-size="14" fill="#fff"></text></svg>`);
+new MutationObserver(()=>{const k=o.textContent.match(/RATING:\s*(\d+)\s*\/\s*10/i);
+$('#w').style.display=k?'inline-block':'none';speechSynthesis.cancel();if(!k)return;
+$('#n').textContent=k[1]+'/10';$('#m').textContent=$('#r').value.slice(0,32);
+const u=new SpeechSynthesisUtterance(o.textContent);u.pitch=1.8;u.rate=1.1;setTimeout(()=>speechSynthesis.speak(u),2600)
+}).observe(o,{childList:true});
+let z=0;onpointermove=e=>{if(Date.now()-z<80)return;z=Date.now();const c=document.createElement('div');c.className='t';
+c.textContent=['\u2728','\u{1F36C}','\u{1F514}'][z%3];c.style.left=e.clientX+8+'px';c.style.top=e.clientY+8+'px';document.body.append(c);setTimeout(()=>c.remove(),800)};
+</script>"""
 
 lock, last = threading.Lock(), [0.0, 0]
 
